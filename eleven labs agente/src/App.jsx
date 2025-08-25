@@ -1,156 +1,264 @@
-// App.jsx
-import React, { useEffect } from 'react';
-import './App.css';
+import { useEffect } from "react";
+import "./App.css";
 
-function App() {
+export default function App() {
   useEffect(() => {
-    const script = document.createElement('script');
+    const script = document.createElement("script");
     script.src = "https://unpkg.com/@elevenlabs/convai-widget-embed";
     script.async = true;
     script.type = "text/javascript";
     document.body.appendChild(script);
-    
-    return () => {
-      document.body.removeChild(script);
-    };
   }, []);
 
-  // 👉 Función para simular click en el widget de ElevenLabs
-  const handleOpenWidget = () => {
-    const widget = document.querySelector("elevenlabs-convai");
-    if (widget) {
-      widget.click(); // Simula clic en el botón del widget
-    }
-  };
-
   return (
+    
     <div className="app-container">
-      {/* Widget de voz de ElevenLabs */}
-      <elevenlabs-convai agent-id="agent_5801k1y147syes6tzmhcc6g7qjbc" />
-      
-      {/* Header con efecto gradiente */}
-      <header className="header">
-        <div className="header-content">
-          <h1 className="title">Bienvenido a Asistente IA</h1>
-          <p className="subtitle">
-            Un agente conversacional que habla contigo en tiempo real, gracias a la tecnología de voz de ElevenLabs.
-          </p>
-          <div className="cta-container">
-            {/* 👉 Botón ahora abre el widget */}
-            <div className="cta-pill" onClick={handleOpenWidget}>
-              <span>Prueba ahora</span>
-              <div className="mic-icon">🎙️</div>
-            </div>
-          </div>
+
+            {/* 🚀 Navbar */}
+      <nav className="navbar">
+        {/* Logo */}
+        <div className="navbar-logo">
+          <a href="https://facebook.com">
+           <img
+            src="https://img.icons8.com/ios-filled/40/1e40af/bank.png"
+            alt="Logo Banco"
+          /></a>
+          <span>MiBanco</span>
         </div>
-        <div className="wave-divider"></div>
+
+   {/* Redes sociales */}
+        <div className="navbar-socials">
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
+            <img
+              src="https://img.icons8.com/ios-filled/30/1e40af/facebook--v1.png"
+              alt="Facebook"
+            />
+          </a>
+          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer">
+            <img
+              src="https://img.icons8.com/ios-filled/30/1e40af/twitter.png"
+              alt="Twitter"
+            />
+          </a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+            <img
+              src="https://img.icons8.com/ios-filled/30/1e40af/instagram-new.png"
+              alt="Instagram"
+            />
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+            <img
+              src="https://img.icons8.com/ios-filled/30/1e40af/linkedin.png"
+              alt="LinkedIn"
+            />
+          </a>
+        </div>
+      </nav>
+
+
+      {/* Header */}
+      <header className="header">
+        <div
+          style={{
+            backgroundColor: "rgba(182, 182, 182, 0.45)", // gris con transparencia elegante
+            padding: "20px 30px",
+            borderRadius: "12px",
+            display: "inline-block",
+            maxWidth: "650px",
+            margin: "0 auto",
+          }}
+        >
+<h1>Tu Futuro Financiero</h1>
+<p>
+  Innovación, seguridad total y una experiencia 100% digital.
+</p>
+<button className="btn-primary">Abre tu cuenta hoy</button>
+
+        </div>
       </header>
 
-      {/* Secciones de información */}
-      <main className="main">
-        <section className="info-section">
-          <div className="section-icon">🤖</div>
-          <h2>¿Qué es este asistente?</h2>
-          <p>
-            Este agente está impulsado por inteligencia artificial avanzada capaz de entenderte y responderte en lenguaje natural.
-            Puede ayudarte a responder preguntas, automatizar tareas, dar soporte técnico o interactuar con clientes.
-          </p>
-          <div className="feature-grid">
-            <div className="feature-card">
-              <div className="feature-icon">💬</div>
-              <h3>Conversación Natural</h3>
-              <p>Diálogos fluidos como con un humano</p>
-            </div>
-            <div className="feature-card">
-              <div className="feature-icon">⚡</div>
-              <h3>Respuesta Inmediata</h3>
-              <p>Interacción en tiempo real</p>
-            </div>
-            <div className="feature-card">
-              <div className="feature-icon">🔒</div>
-              <h3>Seguro y Confiable</h3>
-              <p>Datos protegidos y privados</p>
-            </div>
+      {/* Beneficios */}
+      <section className="section bg-light">
+        <div className="grid-3 text-center">
+          <div className="card">
+            <h3>100% Digital</h3>
+            <p>Abre tu cuenta en minutos desde tu celular sin papeleo.</p>
           </div>
-        </section>
-
-        <section className="info-section">
-          <div className="section-icon">⚙️</div>
-          <h2>¿Cómo funciona?</h2>
-          <div className="how-it-works">
-            <div className="step">
-              <div className="step-number">1</div>
-              <div className="step-content">
-                <h3>Usa voz hiperrealista</h3>
-                <p>Tecnología avanzada de ElevenLabs para una experiencia auditiva inmersiva</p>
-              </div>
-            </div>
-            <div className="step">
-              <div className="step-number">2</div>
-              <div className="step-content">
-                <h3>Conectado con GPT-4</h3>
-                <p>Modelos de lenguaje de última generación para respuestas inteligentes</p>
-              </div>
-            </div>
-            <div className="step">
-              <div className="step-number">3</div>
-              <div className="step-content">
-                <h3>Procesamiento en tiempo real</h3>
-                <p>Escucha, procesa y responde instantáneamente</p>
-              </div>
-            </div>
-            <div className="step">
-              <div className="step-number">4</div>
-              <div className="step-content">
-                <h3>Integración sencilla</h3>
-                <p>Fácil implementación en cualquier página web</p>
-              </div>
-            </div>
+          <div className="card">
+            <h3>Seguridad Total</h3>
+            <p>Tus transacciones protegidas con la mejor tecnología.</p>
           </div>
-        </section>
-
-        <section className="info-section cta-section">
-          <div className="section-icon">🚀</div>
-          <h2>¿Quieres probarlo?</h2>
-          <p className="cta-text">
-            Simplemente haz clic en el micrófono del asistente en la esquina inferior derecha o usa el botón de arriba y empieza a hablar.
-          </p>
-          <div className="demo-container">
-            <div className="demo-card">
-              <div className="demo-content">
-                <div className="demo-icon">🎧</div>
-                <h3>Experiencia de demostración</h3>
-                <p>Prueba preguntando sobre temas como tecnología, negocios o soporte técnico</p>
-              </div>
-            </div>
+          <div className="card">
+            <h3>Atención 24/7</h3>
+            <p>Soporte en cualquier momento, desde cualquier lugar.</p>
           </div>
-        </section>
-      </main>
+        </div>
+      </section>
 
+      {/* Productos */}
+      <section className="section">
+        <h2 className="title">Nuestros Productos</h2>
+        <div className="grid-3">
+          <div className="card hover">
+            <h3>Cuenta Corriente</h3>
+            <p>Administra tu dinero sin comisiones ocultas.</p>
+          </div>
+          <div className="card hover">
+            <h3>Tarjeta de Crédito</h3>
+            <p>Disfruta de beneficios exclusivos y recompensas.</p>
+          </div>
+          <div className="card hover">
+            <h3>Préstamos</h3>
+            <p>Financiamiento rápido y con tasas competitivas.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonios */}
+      <section className="section bg-light">
+        <h2 className="title">Lo que dicen nuestros clientes</h2>
+        <div className="grid-2">
+          <div className="card">
+            <p>“Abrí mi cuenta en 5 minutos y ahora todo es más fácil.”</p>
+            <h4>— Ana G.</h4>
+          </div>
+          <div className="card">
+            <p>“La seguridad y atención al cliente son excelentes.”</p>
+            <h4>— Carlos M.</h4>
+          </div>
+        </div>
+      </section>
+
+      {/* Tecnología */}
+      <section className="section">
+        <h2 className="title">Innovación que impulsa tu futuro</h2>
+        <div className="grid-2">
+          <div className="card blue">
+            <h3>Asesoría Inteligente</h3>
+            <p>
+              Recibe recomendaciones personalizadas gracias a nuestra IA.
+            </p>
+          </div>
+          <div className="card blue">
+            <h3>Pagos Instantáneos</h3>
+            <p>Transferencias rápidas y seguras en cualquier momento.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* 🚀 Nueva Sección de Ayuda */}
+      <section className="section bg-light">
+        <h2 className="title">Estamos aquí para ayudarte</h2>
+        <div className="grid-3 text-center">
+          <div className="help-card">
+            <div className="icon-circle">
+              <img
+                src="https://img.icons8.com/ios-filled/50/ffffff/new-post.png"
+                alt="Atención digital"
+              />
+            </div>
+            <h3>Atención digital</h3>
+          </div>
+          <div className="help-card">
+            <div className="icon-circle">
+              <img
+                src="https://img.icons8.com/ios-filled/50/ffffff/clock.png"
+                alt="Ayuda y preguntas frecuentes"
+              />
+            </div>
+            <h3>Ayuda y preguntas frecuentes</h3>
+          </div>
+          <div className="help-card">
+            <div className="icon-circle">
+              <img
+                src="https://img.icons8.com/ios-filled/50/ffffff/marker.png"
+                alt="Localiza tu oficina más cercana"
+              />
+            </div>
+            <h3>Localiza tu oficina más cercana</h3>
+          </div>
+        </div>
+      </section>
+
+      {/* 🚀 Nueva Sección de Imágenes 1 */}
+      <section className="section bg-light">
+        <h2 className="title">Nuestra Banca en Acción</h2>
+       <div className="grid-3">
+  <div className="img-container">
+    <img
+      src="https://images.pexels.com/photos/3184416/pexels-photo-3184416.jpeg"
+      alt="Banco digital"
+      className="img-card"
+    />
+    <div className="img-text">Banco Digital</div>
+  </div>
+
+<div className="img-container">
+  <img
+    src="https://images.pexels.com/photos/17614477/pexels-photo-17614477.jpeg"
+    alt="App móvil"
+    className="img-card"
+  />
+  <div className="img-text">App Móvil</div>
+</div>
+
+
+  <div className="img-container">
+    <img
+        src="https://images.pexels.com/photos/6207724/pexels-photo-6207724.jpeg"
+      alt="Pagos en línea"
+      className="img-card"
+    />
+    <div className="img-text">Pagos en Línea</div>
+  </div>
+</div>
+
+      </section>
+
+      {/* 🚀 Nueva Sección de Imágenes 2 */}
+      <section className="section">
+        <h2 className="title">Momentos con Nuestros Clientes</h2>
+        <div className="grid-2">
+          <img
+         src="https://images.pexels.com/photos/7734590/pexels-photo-7734590.jpeg"
+            alt="Cliente feliz"
+            className="img-card"
+          />
+          <img
+           src="https://images.pexels.com/photos/7731327/pexels-photo-7731327.jpeg"
+            alt="Atención personalizada"
+            className="img-card"
+          />
+        </div>
+      </section>
+
+      {/* Call to Action */}
+      <section className="section cta">
+  <div
+    style={{
+      backgroundColor: "rgba(182, 182, 182, 0.45)", // gris con transparencia elegante
+      padding: "20px 30px",
+      borderRadius: "12px",
+      display: "inline-block",
+      maxWidth: "650px",
+      margin: "0 auto",
+    }}
+  >
+    <h2>Da el primer paso hacia tu nueva banca</h2>
+    <p>Seguro, digital y diseñado para ti.</p>
+    <button className="btn-primary">Abre tu cuenta gratis</button>
+  </div>
+</section>
+
+      {/* Footer */}
       <footer className="footer">
-        <div className="footer-content">
-          <div className="footer-logo">Asistente IA</div>
-          <div className="footer-links">
-            <a href="#">Términos</a>
-            <a href="#">Privacidad</a>
-            <a href="#">Soporte</a>
-            <a href="#">API</a>
-          </div>
-          <div className="footer-social">
-            <span>Conecta con nosotros:</span>
-            <div className="social-icons">
-              <a href="#" className="social-icon">📱</a>
-              <a href="#" className="social-icon">💻</a>
-              <a href="#" className="social-icon">📘</a>
-            </div>
-          </div>
-        </div>
-        <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} Asistente IA - Todos los derechos reservados</p>
-        </div>
+        <p>
+          © {new Date().getFullYear()} Asistente AI Bancos - Todos los derechos
+          reservados
+        </p>
       </footer>
-    </div>
-  );
-}
 
-export default App;
+      {/* Widget ElevenLabs */}
+<elevenlabs-convai agent-id="agent_5801k1y147syes6tzmhcc6g7qjbc"></elevenlabs-convai><script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>   </div>
+     );
+}
